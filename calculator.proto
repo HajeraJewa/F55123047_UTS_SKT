@@ -1,0 +1,42 @@
+syntax = "proto3";
+package calculator;
+
+service Calculator {
+  rpc Persegi (persegiRequest) returns (PersegiResponse);
+  rpc PersegiPanjang (PersegiPanjangRequest) returns (PersegiPanjangResponse);
+  rpc Lingkaran (LingkaranRequest) returns (LingkaranResponse);
+  rpc Segitiga (SegitigaRequest) returns (SegitigaResponse);
+}
+
+message persegiRequest {
+  int32 side = 1;
+}
+message PersegiResponse {
+  int32 area = 1;
+}
+
+message PersegiPanjangRequest {
+  int32 panjang = 1;
+  int32 lebar = 2;
+}
+message PersegiPanjangResponse {
+  int32 area = 1;
+  int32 parameter = 2;
+}
+
+message LingkaranRequest {
+  double radius = 1;
+}
+message LingkaranResponse {
+  double n = 1;
+  double jarijari = 2;
+}
+
+message SegitigaRequest {
+  int32 alas = 1;
+  int32 tinggi = 2;
+}
+message SegitigaResponse {
+  int32 area = 1;
+  int32 parameter = 2;
+}
